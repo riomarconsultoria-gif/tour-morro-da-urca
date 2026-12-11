@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mansão Alvite — Experiência Imersiva</title>
+  <meta name="claude:search" content="Tour virtual 360° do salão Morro da Urca da Mansão Alvite. O visitante gira a vista, anda entre três pontos do salão pelos marcadores no piso e troca entre o salão vazio e decorado para festa. Tem cotas e medições do ambiente e modo VR. Parecido com um passeio estilo Street View dentro de um imóvel.">
+
+  <link rel="stylesheet" href="src/ui.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <header class="brand">
+    <h1 id="titulo">Mansão Alvite — Experiência Imersiva</h1>
+    <p id="assinatura">Powered by RIOMAR Immersive</p>
+  </header>
+  <div class="seal" id="selo">Simulação preliminar baseada em referências públicas</div>
+
+  <section class="panel" id="dim-panel" hidden aria-label="Dimensões">
+    <div class="phead">
+      <span class="ptitle">Dimensões</span>
+      <span class="psum" id="dim-resumo"></span>
+      <div class="seg" id="seg-unid" role="group" aria-label="Unidade">
+        <button data-unid="m" class="on" title="Metros (abaixo de 1 m, em centímetros)">m</button><button data-unid="cm" title="Centímetros">cm</button>
+      </div>
+      <button class="icon" id="btn-recolher" aria-expanded="true" aria-controls="dim-corpo" title="Recolher painel (as medições continuam na tela)">–</button>
+    </div>
+    <div id="dim-corpo">
+      <div class="row" role="group" aria-label="Cotas">
+        <label class="tog"><input type="checkbox" data-cat="ambiente"><span>Ambiente</span></label>
+        <label class="tog"><input type="checkbox" data-cat="aberturas"><span>Aberturas</span></label>
+        <label class="tog"><input type="checkbox" data-cat="areasLivres"><span>Áreas livres</span></label>
+      </div>
+      <div class="row">
+        <button class="chip" id="btn-medir" aria-pressed="false">Medir</button>
+        <div class="seg" id="seg-modo" role="group" aria-label="Tipo de medição">
+          <button data-modo="horizontal">Horiz.</button><button data-modo="vertical">Vert.</button><button data-modo="diagonal" class="on">Diag.</button>
+        </div>
+      </div>
+      <p class="hint" id="dim-hint"></p>
+      <ol id="lista-medidas"></ol>
+      <button class="link" id="btn-limpar">Limpar medições</button>
+    </div>
+  </section>
+
+  <nav class="bar" aria-label="Controles">
+    <label class="ctl">
+      <span>Ambiente</span>
+      <select id="sel-ambiente"></select>
+    </label>
+    <div class="ctl">
+      <span>Configuração</span>
+      <div class="seg" id="seg-config" role="group" aria-label="Configuração">
+        <button data-config="vazio" class="on">Vazio</button><button data-config="decorado">Decorado</button>
+      </div>
+    </div>
+    <button class="ctl btn" id="btn-dim" aria-expanded="false" aria-controls="dim-panel">Dimensões</button>
+    <button class="ctl btn primary" id="btn-vr">Entrar em VR</button>
+  </nav>
+  <footer class="foot" id="rodape">Dimensões estimadas — sujeitas a levantamento técnico presencial</footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="fade"></div>
+  <div id="loading"><div>Preparando o ambiente…</div></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
